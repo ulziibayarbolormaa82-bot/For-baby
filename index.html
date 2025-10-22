@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>From Bolormaa to Amarbold — Invitation</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: #f8efe8;
+    --pink:#f6dbe0;
+    --kraft:#c59a6b;
+    --flap:#9b6538;
+    --ribbon:#7a3622;
+    --gold: rgba(212,175,55,0.95);
+    --text:#2b1f18;
+    --card:#fffaf6;
+  }
+  html,body{height:100%;margin:0;background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(255,235,230,0.22), transparent 10%),
+    linear-gradient(180deg,#fdeee9,#f2e7de);
+    font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    -webkit-font-smoothing:antialiased;color:var(--text);overflow:hidden}
+  /* Heart pattern background */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 25%, rgba(255,200,210,0.06) 0 2px, transparent 3px),
+      linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.01));
+    mix-blend-mode: overlay;
+  }
+  /* subtle heart pattern using repeating-radial-gradient */
+  .hearts {
+    position:fixed;inset:0;opacity:0.06;pointer-events:none;background:
+     repeating-radial-gradient(circle at 10% 10%, #ff6f91 0 1px, transparent 1px 40px),
+     repeating-radial-gradient(circle at 80% 30%, #ffb6c1 0 1px, transparent 1px 50px);
+    filter: blur(12px);
+  }
+
+  .wrap{height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:2}
+
+  /* Scene */
+  .scene { width:360px; max-width:92vw; position:relative; perspective:1200px; }
+
+  /* Envelope (3D) */
+  .envelope {
+    width:100%; height:240px; border-radius:14px; position:relative; transform-style:preserve-3d;
+    background: linear-gradient(180deg,var(--kraft), #b07a48);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35), inset 0 -6px 18px rgba(0,0,0,0.08);
+    border:1px solid rgba(0,0,0,0.08); cursor:pointer; transition:transform .9s cubic-bezier(.2,.9,.25,1), opacity .6s;
+    overflow:visible;
+  }
+
+  /* flap (3D at front) */
+  .flap {
+    position:absolute; left:0; right:0; top:0; height:60%;
+    background: linear-gradient(180deg,var(--flap), #8a5d36);
+    border-bottom-left-radius:70px; border-bottom-right-radius:70px;
+    transform-origin: top center; transform: rotateX(0deg) translateZ(1px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    transition: transform 0.9s cubic-bezier(.2,.9,.25,1), box-shadow .4s;
+    z-index:5;
+  }
+
+  /* ribbon */
+  .ribbon {
+    position:absolute; left:0; right:0; top:34%; height:28px; display:flex; align-items:center; justify-content:center; pointer-events:none;
+    z-index:6;
+  }
+  .ribbon .band { width:100%; height:28px; background: linear-gradient(90deg,#7a3f28,#a76a3f 40%,#7a3f28); box-shadow: inset 0 -3px 8px rgba(0,0,0,.25);}
+  .ribbon .bow { position:absolute; top:-12px; width:92px; height:48px; border-radius:40px; background: linear-gradient(135deg,#a14f2a,#7a3a22); box-shadow:0 12px 30px rgba(0,0,0,.35); transform: rotate(-6deg);}
+
+  /* seal small center */
+  .seal { position:absolute; left:50%; top:36%; transform: translateX(-50%); width:56px; height:56px; border-radius:50%; background: radial-gradient(circle at 30% 25%, #ffd98a,#e0a84e,#b36e22); display:flex;align-items:center;justify-content:center;color:white;font-weight:700;z-index:7; box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+
+  /* opened state */
+  .opened .flap { transform: rotateX(-160deg) translateY(-8px); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .opened { transform: translateY(-18px) scale(1.02); opacity:0; }
+
+  /* card that appears */
+  .card {
+    position:absolute; left:12px; right:12px; top:76px; border-radius:14px; padding:20px; background:linear-gradient(180deg,var(--card), #fff8f2);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.18); transform: translateY(20px); opacity:0; transition:opacity .6s, transform .6s;
+    z-index:4;
+  }
+  .card.show { opacity:1; transform:translateY(0); }
+
+  .title { font-family:'Playfair Display', serif; font-size:18px; margin:0; text-align:center; color:var(--text) }
+  .lead { color:#4a3b33; margin:12px 0 16px; line-height:1.45; text-align:center; font-size:15px; min-height:56px }
+
+  /* choices */
+  .choices { display:flex; gap:10px; justify-content:center; margin-top:6px; }
+  .btn { padding:10px 14px; border-radius:12px; border:1px solid rgba(0,0,0,.06); cursor:pointer; font-weight:700; font-family:Montserrat; background:transparent }
+  .btn-yes { background: linear-gradient(180deg,#fff8f0,#fff2e6); }
+  .btn-no { background:#f6f2ef; }
+
+  /* detail calendar */
+  .detail { display:none; margin-top:12px; padding:14px; border-radius:12px; background: linear-gradient(180deg,#fffefc,#fff7f1); box-shadow:0 8px 28px rgba(0,0,0,.06); }
+  .cal { display:flex; gap:12px; align-items:center; }
+  .cal .box { width:84px; height:84px; border-radius:12px; background:#fbf6f3; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid rgba(0,0,0,.04); }
+  .cal .month { font-size:12px; color:#a0743c; letter-spacing: .08em; }
+  .cal .day { font-size:30px; font-weight:900; color:#3b2a23; }
+  .dress { margin-top:10px; font-style:italic; color:#5a4b45; }
+
+  /* poem */
+  .poem { display:none; margin-top:16px; padding:16px; border-radius:12px; background: linear-gradient(180deg,#fffdfc,#fff9f7); border:1px solid rgba(0,0,0,.03); font-family:'Playfair Display', serif; font-size:16px; color:#392a22; line-height:1.6; text-align:left; white-space:pre-wrap; }
+
+  /* no-modal */
+  .no-modal { position:fixed; left:50%; top:48%; transform:translate(-50%,-50%); background: rgba(12,8,6,0.88); color:#fff; padding:18px 22px; border-radius:12px; display:none; z-index:60; text-align:center; }
+  .no-modal.show { display:block; animation:bigUp .45s ease forwards; }
+  @keyframes bigUp { from { transform:translate(-50%,-40%) scale(.6); opacity:0 } to { transform:translate(-50%,-50%) scale(1); opacity:1 } }
+
+  /* navigation hint */
+  .hint { font-size:12px; color:#7a6b64; text-align:center; margin-top:10px }
+
+  /* sparkle/gold glow */
+  .glow { position:absolute; left:-40px; top:-40px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle at 30% 30%, rgba(255,240,200,0.72), rgba(255,210,110,0.06), transparent 60%); pointer-events:none; z-index:3 }
+
+  /* responsive */
+  @media (max-width:420px){
+    .scene{width:92vw}
+    .cal .day{font-size:26px}
+  }
+
+  /* small nice caret for typewriter effect */
+  .cursor { display:inline-block; width:2px; background:#3b2a23; margin-left:4px; animation:blink 1s steps(2) infinite; height:1.1em; vertical-align:baseline; }
+  @keyframes blink { 50% { opacity:0 } }
+</style>
+</head>
+<body>
+
+<div class="hearts" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="scene" id="scene">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="envelope" id="envelope" role="button" aria-label="Open invitation">
+      <div class="flap"></div>
+      <div class="ribbon"><div class="band"></div><div class="bow"></div></div>
+      <div class="seal" aria-hidden="true">B</div>
+    </div>
+
+    <div class="card" id="card" aria-live="polite" aria-hidden="true">
+      <h2 class="title">From Bolormaa to Amarbold 💌</h2>
+      <div class="lead" id="leadText" aria-live="polite"></div>
+
+      <div class="choices" id="choices">
+        <button class="btn btn-yes" id="yesBtn">Тийм</button>
+        <button class="btn btn-no" id="noBtn">Үгүй</button>
+      </div>
+
+      <div class="detail" id="detail">
+        <div class="cal">
+          <div class="box"><div class="month">OCT</div><div class="day">24</div></div>
+          <div class="meta"><div style="font-weight:700">2025.10.24 — 20:00</div><div>UB Comedy (UB Comedy theatre)</div></div>
+        </div>
+        <div class="dress">Dress code: Би өсгийтэй гутал өмсөх тул надтай тохируулж хувцаслана уу!</div>
+      </div>
+
+      <div class="poem" id="poem">
+        <!-- poem text will be typed letter-by-letter -->
+      </div>
+
+      <div class="hint">Баруун талыг дарж дараагийн хэсэг рүү — зүүн талыг дарж буцах</div>
+    </div>
+
+    <div class="no-modal" id="noModal"><div id="noBig" style="font-size:28px;font-weight:800">Тийм</div><div style="margin-top:8px">Чамд энэнээс өөр сонголт байхгүй 😏</div></div>
+
+  </div>
+</div>
+
+<!-- Music: autoplay via muted YouTube embed to maximize chance of autoplay working. Users can unmute by opening YouTube or using music control. -->
+<!-- Using zero-size iframe so it doesn't visually appear. -->
+<iframe id="yt" src="https://www.youtube.com/embed/IpFX2vq8HKw?autoplay=1&loop=1&playlist=IpFX2vq8HKw&mute=1" title="music" frameborder="0" allow="autoplay; encrypted-media" style="width:0;height:0;border:0;display:block;"></iframe>
+
+<!-- Unmute button (optional) -->
+<div style="position:fixed;right:18px;bottom:18px;z-index:80">
+  <button id="unmuteBtn" style="padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,#c78d5d,#b86b3a);color:#fff;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer">🔊 Unmute</button>
+</div>
+
+<script>
+/* Content strings */
+const intro = "Амарболд тантай хамт цагийг өнгөрүүлмээр байгаа тул жижигхэн болзооны санаа гаргалаа. Надтай хамт UB Comedy үзэх үү?";
+const poemText = `Бүх сэтгэл хөдлөлийг мэдэрсэн,
+Хүнийг хайрлаж сурсан,
+Хайртай хүндээ хайрлуулахын сайхныг мэдэрсэн
+Хурдан хэрнээ маш урт хугацаа байлаа.
+Өөрөөсөө ч илүү хайртай шүү!
+Happy 300th day my one and only. Love you to the moon and back! ❤️`;
+
+/* Elements */
+const envelope = document.getElementById('envelope');
+const flap = document.querySelector('.flap');
+const card = document.getElementById('card');
+const leadEl = document.getElementById('leadText');
+const choices = document.getElementById('choices');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const detail = document.getElementById('detail');
+const poem = document.getElementById('poem');
+const noModal = document.getElementById('noModal');
+const unmuteBtn = document.getElementById('unmuteBtn');
+
+let opened = false;
+let slideIndex = 0; // 0 intro, 1 calendar, 2 poem
+
+/* Helper: typewriter that displays letter-by-letter with slight random delay for "soul" */
+function typeText(container, text, opts = {}) {
+  const speedBase = opts.speedBase || 28; // ms per char
+  const jitter = opts.jitter || 18;
+  container.innerHTML = ''; // clear
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  let i = 0;
+  function nextChar() {
+    if (i < text.length) {
+      const ch = text[i++];
+      // create span for char to allow smoother reveal
+      const span = document.createElement('span');
+      span.textContent = ch;
+      container.appendChild(span);
+      // compute next delay
+      let delay = speedBase + Math.floor(Math.random() * jitter);
+      // small pause on punctuation
+      if (/[.,!?\n]/.test(ch)) delay += 160;
+      setTimeout(nextChar, delay);
+    } else {
+      // done: remove cursor if present
+      if (container.contains(cursor)) container.removeChild(cursor);
+      if (typeof opts.onComplete === 'function') opts.onComplete();
+    }
+  }
+  container.appendChild(cursor);
+  setTimeout(nextChar, speedBase);
+}
+
+/* Open envelope animation */
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+  envelope.classList.add('opened');
+  // show card after short delay
+  setTimeout(() => {
+    card.classList.add('show');
+    card.setAttribute('aria-hidden','false');
+    // type intro text with soul
+    typeText(leadEl, intro, {speedBase:20, jitter:14, onComplete:()=>{ /* nothing */ }});
+    choices.style.display = 'flex';
+    slideIndex = 0;
+  }, 900);
+}
+
+/* show slide logic */
+function showSlide(idx) {
+  slideIndex = idx;
+  // reset hides
+  detail.style.display = 'none';
+  poem.style.display = 'none';
+  choices.style.display = 'none';
+  leadEl.style.display = 'none';
+
+  if (idx === 0) {
+    // intro
+    leadEl.style.display = 'block';
+    choices.style.display = 'flex';
+    // retype to feel alive
+    typeText(leadEl, intro, {speedBase:18, jitter:12});
+  } else if (idx === 1) {
+    detail.style.display = 'block';
+  } else if (idx === 2) {
+    poem.style.display = 'block';
+    // type poem line-by-line (preserve newlines)
+    typeText(poem, poemText, {speedBase:24, jitter:8});
+  }
+}
+
+/* Navigation - click/tap zones and swipe */
+function isRightSide(x) { return x > window.innerWidth/2; }
+
+document.addEventListener('click', (e) => {
+  // ignore clicks on interactive buttons
+  const ignore = ['yesBtn','noBtn','unmuteBtn'];
+  if (e.target && e.target.id && ignore.includes(e.target.id)) return;
+  if (!opened) return;
+  if (isRightSide(e.clientX)) {
+    if (slideIndex < 2) showSlide(slideIndex + 1);
+  } else {
+    if (slideIndex > 0) showSlide(slideIndex - 1);
+  }
+});
+
+// touch navigation for iPad
+let touchStartX = null;
+document.addEventListener('touchstart', (e) => { if(e.touches && e.touches[0]) touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', (e) => {
+  if (!opened) { touchStartX = null; return; }
+  if (!e.changedTouches || !e.changedTouches[0]) return;
+  const x = e.changedTouches[0].clientX;
+  if (touchStartX === null) return;
+  if (x < touchStartX - 30) { if (slideIndex < 2) showSlide(slideIndex + 1); }
+  else if (x > touchStartX + 30) { if (slideIndex > 0) showSlide(slideIndex - 1); }
+  else { if (isRightSide(x)) { if (slideIndex < 2) showSlide(slideIndex + 1); } else { if (slideIndex > 0) showSlide(slideIndex - 1); } }
+  touchStartX = null;
+});
+
+/* Buttons */
+yesBtn.addEventListener('click', (e) => { e.stopPropagation(); showSlide(1); });
+noBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  // show playful modal, then emphasize Тийм and return to intro
+  noModal.classList.add('show');
+  setTimeout(()=> {
+    noModal.classList.remove('show');
+    leadEl.innerHTML = '<strong style="font-size:1.15rem;letter-spacing:1px">Тийм</strong><div style="margin-top:8px;color:#6f5f55">Чамд энэнээс өөр сонголт байхгүй 😏</div>';
+    choices.style.display = 'none';
+    // after a pause restore intro text
+    setTimeout(()=> { showSlide(0); }, 1700);
+  }, 1200);
+});
+
+/* envelope open on click/tap */
+envelope.addEventListener('click', openEnvelope);
+envelope.addEventListener('touchend', (e)=>{ e.preventDefault(); openEnvelope(); });
+
+/* Open envelope with keyboard as well */
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && !opened) { e.preventDefault(); openEnvelope(); }
+  if (!opened) return;
+  if (e.key === 'ArrowRight') { if (slideIndex < 2) showSlide(slideIndex + 1); }
+  if (e.key === 'ArrowLeft') { if (slideIndex > 0) showSlide(slideIndex - 1); }
+});
+
+/* Unmute button (opens YouTube to allow sound) */
+unmuteBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  window.open("https://youtu.be/IpFX2vq8HKw?si=85GDrjCu12Cu3xJY", "_blank");
+});
+
+/* Autoplay: ensure iframe loaded (we included &mute=1 so most browsers will auto-play sound muted) */
+/* nothing else required here */
+
+</script>
+</body>
+</html>
